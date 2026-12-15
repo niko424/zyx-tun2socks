@@ -27,9 +27,12 @@ jobs:
               -DBUILD_TUN2SOCKS=1 \
               -DBUILD_SERVER=0 \
               -DBUILD_CLIENT=0 \
-              -DBUILD_NCD=0
-            cmake --build /tmp/build --target tun2socks -j$(nproc)
-            BIN=$(find /tmp/build -type f -executable | grep -i tun2socks | head -1)
+              -DBUILD_NCD=0 \
+              -DBUILD_EXAMPLES=0 \
+              -DBUILD_TESTS=0 \
+              -DBUILD_FLOODER=0
+            cmake --build /tmp/build --target badvpn-tun2socks -j$(nproc)
+            BIN=$(find /tmp/build -type f -executable -name "*tun2socks*" | head -1)
             echo "BIN=$BIN"
             test -n "$BIN"
             cp "$BIN" /out/libtun2socks.so
