@@ -28,7 +28,7 @@ jobs:
               -DBUILD_CLIENT=0 \
               -DBUILD_NCD=0
             make -j$(nproc) tun2socks
-            cp /tmp/build/tun2socks/badvpn-tun2socks /out/libtun2socks.so
+            BIN=$(find /tmp/build -type f -executable | grep -i tun2socks | head -1); echo "BIN=$BIN"; cp "$BIN" /out/libtun2socks.so
             ${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip /out/libtun2socks.so
           '
 
