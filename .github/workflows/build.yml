@@ -16,6 +16,7 @@ jobs:
           docker build -t badvpn-builder .
           docker run --rm -v ${{ github.workspace }}:/out badvpn-builder bash -c '
             set -e
+            sed -i "s/find_package(NSPR)/#find_package(NSPR)/" /badvpn/CMakeLists.txt
             mkdir -p /tmp/build && cd /tmp/build
             cmake /badvpn \
               -DCMAKE_TOOLCHAIN_FILE=${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake \

@@ -1,7 +1,7 @@
 FROM ubuntu:22.04
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \
-    git cmake make gcc g++ wget unzip python3 \
+    git cmake make gcc g++ wget unzip python3 pkg-config \
     && rm -rf /var/lib/apt/lists/*
 
 ENV ANDROID_NDK_VERSION=r25c
