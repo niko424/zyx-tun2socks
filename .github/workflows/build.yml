@@ -16,7 +16,6 @@ jobs:
           docker build -t badvpn-builder .
           docker run --rm -v ${{ github.workspace }}:/out badvpn-builder bash -c '
             set -e
-            sed -i "s/find_package(NSPR)/#find_package(NSPR)/" /badvpn/CMakeLists.txt
             mkdir -p /tmp/build && cd /tmp/build
             cmake /badvpn \
               -DCMAKE_TOOLCHAIN_FILE=${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake \
@@ -26,6 +25,7 @@ jobs:
               -DBUILD_TUN2SOCKS=1 \
               -DBUILD_SERVER=0 \
               -DBUILD_CLIENT=0 \
+              -DBUILD_UDPGW=0 \
               -DBUILD_NCD=0
             make -j$(nproc)
             BIN=$(find /tmp/build -type f -executable -name "*tun2socks*" | head -1)
