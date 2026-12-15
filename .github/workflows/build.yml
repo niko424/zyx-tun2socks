@@ -28,7 +28,7 @@ jobs:
               -DBUILD_CLIENT=0 \
               -DBUILD_NCD=0
             make -j$(nproc) tun2socks
-            cp tun2socks /out/libtun2socks.so
+            cp tun2socks/tun2socks /out/libtun2socks.so
             ${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip /out/libtun2socks.so
           '
 
