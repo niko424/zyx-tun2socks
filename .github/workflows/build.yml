@@ -16,19 +16,20 @@ jobs:
           docker build -t badvpn-builder .
           docker run --rm -v ${{ github.workspace }}:/out badvpn-builder bash -c '
             set -e
+            find /badvpn -name "CMakeLists.txt" -exec sed -i "s/--fix-cortex-a53-843419//g" {} +
             mkdir -p /tmp/build && cd /tmp/build
             cmake /badvpn \
               -DCMAKE_TOOLCHAIN_FILE=${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake \
               -DANDROID_ABI=arm64-v8a \
               -DANDROID_PLATFORM=android-24 \
               -DCMAKE_BUILD_TYPE=Release \
+              -DBUILD_NOTHING_BY_DEFAULT=1 \
               -DBUILD_TUN2SOCKS=1 \
               -DBUILD_SERVER=0 \
               -DBUILD_CLIENT=0 \
-              -DBUILD_UDPGW=0 \
               -DBUILD_NCD=0
-            make -j$(nproc)
-            BIN=$(find /tmp/build -type f -executable -name "*tun2socks*" | head -1)
+            cmake --build /tmp/build --target tun2socks -j$(nproc)
+            BIN=$(find /tmp/build -type f -executable | grep -i tun2socks | head -1)
             echo "BIN=$BIN"
             test -n "$BIN"
             cp "$BIN" /out/libtun2socks.so
